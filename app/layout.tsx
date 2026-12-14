@@ -19,6 +19,7 @@ const dmSans = DM_Sans({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://aurentistudio.com'),
   title: 'Aurentis Studio — Presencia digital estratégica',
   description: 'Diseño web estratégico, landing pages y sistemas de captación para negocios que quieren verse profesionales y convertir mejor.',
   other: {

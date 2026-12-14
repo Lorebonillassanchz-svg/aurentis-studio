@@ -17,6 +17,17 @@ const nextConfig: NextConfig = {
         source: '/:path*',
         has: [
           {
+            type: 'host',
+            value: 'www.aurentistudio.com',
+          },
+        ],
+        destination: 'https://aurentistudio.com/:path*',
+        permanent: true,
+      },
+      {
+        source: '/:path*',
+        has: [
+          {
             type: 'header',
             key: 'x-forwarded-proto',
             value: 'http',

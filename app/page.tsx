@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Hero from './components/Hero'
 import BenefitsBar from './components/BenefitsBar'
 import VisualBand from './components/VisualBand'
@@ -6,6 +7,10 @@ import SplitSection from './components/SplitSection'
 import Proceso from './components/Proceso'
 import QueObtienes from './components/QueObtienes'
 import AuditoriaForm from './components/AuditoriaForm'
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+}
 
 const gradSpan = {
   background: 'linear-gradient(100deg, #3B82F6, #818CF8)',
