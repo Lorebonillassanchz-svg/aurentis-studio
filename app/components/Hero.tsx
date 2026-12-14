@@ -47,7 +47,7 @@ function DeviceSVG() {
       <text x="67" y="22.5" fontFamily="system-ui,sans-serif" fontSize="10" fill="#94A3B8">Panel de rendimiento</text>
       {/* Live dot */}
       <circle cx="222" cy="18" r="3.5" fill="#34D399"/>
-      <text x="229" y="22.5" fontFamily="system-ui,sans-serif" fontSize="9" fill="#34D399">En vivo</text>
+      <text x="229" y="22.5" fontFamily="system-ui,sans-serif" fontSize="9" fill="#34D399">Ejemplo</text>
 
       {/* Metric 1 */}
       <rect x="14" y="45" width="92" height="50" rx="7" fill="#111827"/>
@@ -176,22 +176,22 @@ export default function Hero() {
           {/* Badge pill */}
           <div style={{ display:'inline-flex', alignItems:'center', gap:8, background:'rgba(37,99,255,0.1)', border:'1px solid rgba(37,99,255,0.3)', color:'#93C5FD', borderRadius:999, padding:'7px 16px', fontSize:13, fontFamily:'var(--font-body)', fontWeight:500, width:'fit-content', animation:'fadeUp 0.55s ease 0.05s both' }}>
             <span style={{ width:7, height:7, borderRadius:'50%', background:'#3B82F6', flexShrink:0, display:'inline-block', animation:'pulseDot 2s ease-in-out infinite' }} />
-            Presencia digital estratégica
+            Diseño web y marketing en Córdoba y Granada
           </div>
 
           {/* H1 */}
           <h1 style={{ margin:0, lineHeight:1.08, fontFamily:'var(--font-display)', animation:'fadeUp 0.55s ease 0.10s both' }}>
             <span style={{ display:'block', color:'#fff', fontSize:'clamp(36px, 4.2vw, 58px)', fontWeight:800 }}>
-              Diseño web y marketing digital
+              Diseño tu web y me ocupo
             </span>
             <span style={{ display:'block', fontSize:'clamp(36px, 4.2vw, 58px)', fontWeight:800, background:'linear-gradient(100deg, #3B82F6, #818CF8, #A78BFA)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text' }}>
-              para negocios que quieren crecer.
+              de que te encuentren en Google.
             </span>
           </h1>
 
           {/* Paragraph */}
           <p style={{ margin:0, color:'#94A3B8', fontSize:16.5, lineHeight:1.72, fontWeight:300, fontFamily:'var(--font-body)', maxWidth:480, animation:'fadeUp 0.55s ease 0.15s both' }}>
-            En Aurentis Studio creamos sistemas de presencia digital que convierten visitas en clientes. Diseño web, SEO, automatización y estrategia para autónomos, marcas personales y PYMES.
+            Soy Lore. Hago webs para negocios de Córdoba y Granada, cuido su imagen en Instagram y me encargo de que aparezcan en Google y de que quien llegue acabe escribiéndote. Empiezo con una auditoría gratuita de lo que tienes ahora.
           </p>
 
           {/* Buttons */}
@@ -202,7 +202,7 @@ export default function Hero() {
               onMouseEnter={e => { const el = e.currentTarget as HTMLAnchorElement; el.style.background='#1d4fd8'; el.style.boxShadow='0 0 36px rgba(37,99,255,0.5)' }}
               onMouseLeave={e => { const el = e.currentTarget as HTMLAnchorElement; el.style.background='#2563FF'; el.style.boxShadow='0 0 28px rgba(37,99,255,0.35)' }}
             >
-              Solicitar auditoría gratuita
+              Pide tu auditoría gratis
             </Link>
             <Link
               href="/servicios"
@@ -218,15 +218,15 @@ export default function Hero() {
           <div className="hero-chips" style={{ display:'flex', gap:8, flexWrap:'wrap', animation:'fadeUp 0.55s ease 0.25s both' }}>
             <span style={{ display:'inline-flex', alignItems:'center', gap:6, background:'rgba(37,99,255,0.07)', border:'1px solid rgba(37,99,255,0.2)', color:'#93C5FD', borderRadius:999, fontSize:12, fontWeight:500, padding:'6px 13px', fontFamily:'var(--font-body)' }}>
               <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><rect x="1" y="1" width="9" height="9" rx="1.5" stroke="#93C5FD" strokeWidth="1.3"/><line x1="1" y1="3.5" x2="10" y2="3.5" stroke="#93C5FD" strokeWidth="1.1"/></svg>
-              Diseño web profesional
+              Diseño web
             </span>
             <span style={{ display:'inline-flex', alignItems:'center', gap:6, background:'rgba(99,102,241,0.07)', border:'1px solid rgba(99,102,241,0.2)', color:'#C4B5FD', borderRadius:999, fontSize:12, fontWeight:500, padding:'6px 13px', fontFamily:'var(--font-body)' }}>
               <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 9L4 5.5L6.5 7.5L9 2" stroke="#C4B5FD" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-              SEO &amp; Visibilidad
+              Google y SEO local
             </span>
             <span style={{ display:'inline-flex', alignItems:'center', gap:6, background:'rgba(52,211,153,0.06)', border:'1px solid rgba(52,211,153,0.2)', color:'#6EE7B7', borderRadius:999, fontSize:12, fontWeight:500, padding:'6px 13px', fontFamily:'var(--font-body)' }}>
               <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="5.5" cy="5.5" r="4" stroke="#6EE7B7" strokeWidth="1.1"/><path d="M5.5 1.5V5.5L8 8" stroke="#6EE7B7" strokeWidth="1.3" strokeLinecap="round"/></svg>
-              Automatización comercial
+              Imagen en Instagram
             </span>
           </div>
         </div>
