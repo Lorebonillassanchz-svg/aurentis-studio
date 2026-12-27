@@ -189,3 +189,6 @@ h1.m{font-size:clamp(40px,5.2vw,86px);line-height:.98}h2.m{font-size:clamp(34px,
 @media(min-width:761px){.esc .g1{left:-14%}.esc .g2{right:-18%}}
 @media(max-width:1000px){.mesa{margin-top:210px}}
 @media(max-width:760px){.mesa{margin-top:150px}}
+
+.fo{display:block;aspect-ratio:1;background:#dadedb url(/img/peluqueria.webp) 0 0/400% 400%}.sw .fot .fo{background-color:#f0a5b6;background-image:url(/img/peluqueria.webp);background-size:400% 400%}
+em.lrosa{background:#E2476B!important;display:grid;place-items:center}em.lrosa svg{width:66%;height:66%}

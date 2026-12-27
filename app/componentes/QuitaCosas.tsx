@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Telefono } from './Telefono'
+import { Foto, Telefono } from './Telefono'
 
 const partes = ['Precios', 'Horario', 'Fotos', 'Contacto']
 
@@ -21,7 +21,7 @@ export default function QuitaCosas() {
         <Telefono gira={false}>
           <div className="sw">
             <div className="top"><b>Peluquería Rosa</b><br /><span className={`hor ${no('Horario') ?? ''}`}>Abierto hasta las 20:00</span></div>
-            <div className={`fot ${no('Fotos') ?? ''}`}><i /><i style={{ background: '#c9788d' }} /><i style={{ background: '#e8c9b0' }} /></div>
+            <div className={`fot ${no('Fotos') ?? ''}`}><Foto n={0} /><Foto n={2} /><Foto n={7} /></div>
             <ul className={no('Precios')}><li>Corte<b>18 €</b></li><li>Corte y peinado<b>28 €</b></li><li>Color<b>35 €</b></li><li>Mechas<b>55 €</b></li></ul>
             <div className={`ped ${no('Contacto') ?? ''}`}>Pedir cita</div>
           </div>
