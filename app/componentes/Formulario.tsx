@@ -10,6 +10,7 @@ export default function Formulario({ opciones, boton, ok }: { opciones: string[]
   const [estado, setEstado] = useState<Estado>('listo')
   const [mensaje, setMensaje] = useState('')
   const form = useRef<HTMLFormElement>(null)
+  const aviso = useRef<HTMLParagraphElement>(null)
 
   // Si llega desde la página de un servicio, ese servicio viene marcado.
   useEffect(() => {
@@ -17,6 +18,11 @@ export default function Formulario({ opciones, boton, ok }: { opciones: string[]
     const campo = s && form.current?.querySelector<HTMLInputElement>(`input[value="${opciones[s.opcion]}"]`)
     if (campo) campo.checked = true
   }, [opciones])
+
+  // Al desaparecer el formulario la página se acorta: sin esto la confirmación queda fuera de la pantalla.
+  useEffect(() => {
+    if (estado === 'enviado' || estado === 'fallo') aviso.current?.scrollIntoView({ block: estado === 'enviado' ? 'center' : 'nearest' })
+  }, [estado])
 
   async function enviar(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -31,7 +37,7 @@ export default function Formulario({ opciones, boton, ok }: { opciones: string[]
     }
   }
 
-  if (estado === 'enviado') return <p className="aviso" role="status">{ok}</p>
+  if (estado === 'enviado') return <p className="aviso" role="status" ref={aviso}>{ok}</p>
 
   return (
     <form className="form" ref={form} onSubmit={enviar}>
@@ -45,7 +51,7 @@ export default function Formulario({ opciones, boton, ok }: { opciones: string[]
       <div className="trampa" aria-hidden="true"><label htmlFor="web2">No rellenar</label><input id="web2" name="web2" tabIndex={-1} autoComplete="off" /></div>
       <label className="ac"><input type="checkbox" name="privacidad" value="si" required /><span>He leído y acepto la <Link href="/privacidad">política de privacidad</Link>.</span></label>
       <button className="boton" style={{ marginTop: 26 }} disabled={estado === 'enviando'}>{estado === 'enviando' ? 'Enviando' : boton}</button>
-      {estado === 'fallo' && <p className="aviso" role="alert">No se ha podido enviar. <a href={`${WHATSAPP}?text=${encodeURIComponent(mensaje)}`}>Mándame este mismo mensaje por WhatsApp</a>.</p>}
+      {estado === 'fallo' && <p className="aviso" role="alert" ref={aviso}>No se ha podido enviar. <a href={`${WHATSAPP}?text=${encodeURIComponent(mensaje)}`}>Mándame este mismo mensaje por WhatsApp</a>.</p>}
     </form>
   )
 }
