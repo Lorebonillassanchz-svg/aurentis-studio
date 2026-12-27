@@ -1,5 +1,8 @@
 import { CORREO, T } from '@/lib/web'
 
+// Dirección del dominio autenticado en Brevo. Solo envía: las respuestas van al correo de quien escribe (replyTo).
+const REMITENTE = 'hola@aurentistudio.com'
+
 const limpio = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
 const html = (t: string) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 
@@ -37,7 +40,7 @@ export async function POST(peticion: Request) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'api-key': clave },
       body: JSON.stringify({
-        sender: { name: 'Web de Aurentis Studio', email: CORREO },
+        sender: { name: 'Web de Aurentis Studio', email: REMITENTE },
         to: [{ email: CORREO, name: 'Aurentis Studio' }],
         replyTo: { email, name: nombre },
         subject: `Consulta de ${nombre}`,
@@ -46,7 +49,9 @@ export async function POST(peticion: Request) {
       signal: AbortSignal.timeout(10000),
     })
     if (!r.ok) {
-      console.error('Brevo ha respondido', r.status)
+      // Solo el código del error (por ejemplo, unauthorized): el mensaje podría llevar datos personales
+      const { code } = await r.json().catch(() => ({}))
+      console.error('Brevo ha respondido', r.status, code ?? '')
       return Response.json({ error: 'envio' }, { status: 502 })
     }
   } catch (e) {
