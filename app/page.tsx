@@ -28,7 +28,6 @@ export default function Inicio() {
             <div className="tel" id="tel"><div className="pan"><i className="isla" /><PantallaCatalogo clase="cat0" /><PantallaBusqueda /><PantallaSinDatos /><PantallaDescuidada /><PantallaBuena /></div></div>
             <div className="glo g1">Hola, ¿tienes hueco el jueves?</div><div className="glo g2">Sí, a las cinco. Te apunto.</div>
           </div>
-          <p className="ej">Peluquería inventada para el ejemplo</p>
           <p className="baja" aria-hidden="true"><svg width="20" height="26" viewBox="0 0 14 18" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M7 1v15M1 10l6 6 6-6" /></svg></p>
         </div>
       </section>

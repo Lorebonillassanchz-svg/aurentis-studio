@@ -34,7 +34,7 @@ export default function Motor() {
     const cab = $('#cab')!
     const hist = $('.hist')
     const tx = $$('.txt'), fo = $$('.fondo'), glo = $$('.esc .glo')
-    const tel = $('#tel'), cat = $('.cat0'), bus = $('#bus'), ej = $('.ej'), baja = $('.baja')
+    const tel = $('#tel'), cat = $('.cat0'), bus = $('#bus'), baja = $('.baja')
     const pan = ['.esc .sb', '.esc .sc', '.esc .sm', '.esc .sd'].map((q) => $(q))
     const tiras = $$('.tira'), pap = $$('.pap'), mesa = $('.mesa'), filas = $$('.linea-fila')
     const fotos = $$('.foto'), giras = $$('.gira'), cuad = $$('.sr .cua p'), baja2 = $('.baja2')
@@ -67,7 +67,6 @@ export default function Motor() {
         const g = lim((k - 4.35 - n * 0.3) * 2.9)
         e.style.opacity = String(g); e.style.transform = calma.matches ? 'none' : `translateY(${(1 - g) * 50}px) scale(${0.8 + 0.2 * g})`
       })
-      ej!.style.opacity = String(lim((k - 0.6) * 3)); ej!.style.color = k > 2.5 ? '#fff' : '#14211A'
       baja!.style.opacity = String(lim(1 - s * 4))
       return tintas[Math.round(k)]
     }
