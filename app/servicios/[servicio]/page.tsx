@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { metadatos, SERVICIOS, T } from '@/lib/web'
+import { fotoGlow, metadatos, SERVICIOS, T } from '@/lib/web'
 import Mesa from '../../componentes/Mesa'
 import { Banda, DosColumnas, Dudas, Filas, Parrafos, Sec, Titulo } from '../../componentes/Piezas'
 import QuitaCosas from '../../componentes/QuitaCosas'
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const figuras: Record<string, React.ReactNode> = {
   'gestion-redes-sociales': <Telefono><PantallaRedes /></Telefono>,
   'diseno-logos-identidad-visual': <Image className="gira" src="/img/logo-glow.jpg" width={900} height={700} priority sizes="(max-width:760px) 90vw, 42vw" alt="Logo de Glow Up Studio en dorado sobre granate" style={{ width: 'min(100%,600px)', height: 'auto' }} />,
-  'catalogos-digitales': <Telefono fuera={<><div className="glo" style={{ left: '-24%', top: '20%' }}>¿Cuánto cuesta?</div><div className="glo" style={{ right: '-20%', top: '44%', background: '#1F4D3A', color: '#fff' }}>Aquí lo tienes todo</div><div className="glo" style={{ left: '-18%', top: '68%' }}>Quiero el de 45 €</div></>}><PantallaCatalogo clase="baja2" /></Telefono>,
+  'catalogos-digitales': <Telefono fuera={<><div className="glo c1">¿Cuánto cuesta?</div><div className="glo c2">Aquí lo tienes todo</div><div className="glo c3">Quiero el de 45 €</div></>}><PantallaCatalogo clase="baja2" /></Telefono>,
   'diseno-web': <Telefono><PantallaBuena /></Telefono>,
 }
 
@@ -55,7 +55,7 @@ export default async function Servicio({ params }: Props) {
 
       {servicio === 'diseno-logos-identidad-visual' && (
         <Sec fondo="#330508" tinta="#fff"><div className="des" tabIndex={0} role="group" aria-label="Identidad visual de Glow Up Studio">
-          {[['tarjetas', 'Tarjetas de visita'], ['monograma', 'Iniciales GU en un círculo'], ['rotulo', 'Rótulo en la pared'], ['fachada', 'Letrero en la fachada']].map(([f, a]) => <figure key={f}><Image src={`/img/${f}.jpg`} width={1000} height={620} sizes="80vw" alt={`${a} de Glow Up Studio`} /></figure>)}
+          {([['tarjetas', 'Tarjetas de visita'], ['monograma', 'Iniciales GU en un círculo'], ['rotulo', 'Rótulo en la pared'], ['fachada', 'Letrero en la fachada']] as const).map(([f, a]) => <figure key={f}><Image {...fotoGlow(f)} sizes="80vw" alt={`${a} de Glow Up Studio`} /></figure>)}
         </div><p className="ancho nota" style={{ marginTop: 16 }}>Glow Up Studio. Las tarjetas, el rótulo y la fachada son simulaciones del diseño.</p></Sec>
       )}
 

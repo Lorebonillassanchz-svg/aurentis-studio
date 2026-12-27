@@ -31,3 +31,10 @@ export function metadatos(ruta: string) {
     openGraph: { title: titulo, description: desc, url: ruta, siteName: 'Aurentis Studio', locale: 'es_ES', type: 'website' as const },
   }
 }
+
+/** Imágenes de Glow Up Studio con su tamaño real, para que ninguna galería tenga que recortarlas. */
+const GLOW = { 'logo-glow': [1500, 1001], tarjetas: [1500, 595], letrero: [1114, 1084], monograma: [780, 720], rotulo: [1500, 996], fachada: [1400, 960] } as const
+export function fotoGlow(f: keyof typeof GLOW) {
+  const [width, height] = GLOW[f]
+  return { src: `/img/${f}.jpg`, width, height, style: { '--r': width / height } as Record<string, number> }
+}

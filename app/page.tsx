@@ -14,13 +14,16 @@ export default function Inicio() {
   const b = problema.b!
   return (
     <>
-      <section className="hist ini" aria-label="Presentación">
-        <div className="esc">
-          {fondos.map((f, i) => <div className="fondo" key={f} style={{ background: f, opacity: i ? 0 : 1 }} />)}
+      <section className="hist" aria-label="Presentación">
+        {/* En escritorio va superpuesto a la escena; en móvil es un bloque normal que se lee antes de llegar al teléfono */}
+        <div className="heroe" style={{ '--f': fondos[0] } as React.CSSProperties}>
           <div className="txt" style={{ color: '#1F4D3A' }}>
             <p className="etiq">{p.etiqueta}</p><h1>{p.h1}</h1><Parrafos p={p.intro} clase="" />
             <div className="botones"><Link className="boton" href="/contacto">{p.cta}</Link><Link className="boton linea" href="/servicios">{p.cta2}</Link></div>
           </div>
+        </div>
+        <div className="esc">
+          {fondos.map((f, i) => <div className="fondo" key={f} style={{ background: f, opacity: i ? 0 : 1 }} />)}
           <div className="txt"><h2>{problema.h}</h2><Parrafos p={problema.p} clase="" /></div>
           {b.map((x, i) => <div className="txt" key={x.t} style={i ? { color: '#fff' } : undefined}><h3 className="esc-t">{x.t}</h3><Parrafos p={x.p} clase="" /></div>)}
           <div className="txt" style={{ color: '#fff' }}><p className="grande">{problema.cierre}</p></div>
@@ -51,7 +54,7 @@ export default function Inicio() {
       <section className="proy" data-ink="#fff" data-bg="#330508">
         {proyectos.b!.map((x, i) => (
           <Link key={x.t} href={`/portafolio#${i ? 'horofincas' : 'glow-up-studio'}`} style={{ background: i ? '#1D4E89' : '#330508' }}>
-            <Image src={i ? '/img/programa.jpg' : '/img/tarjetas.jpg'} width={1000} height={600} sizes="(max-width:760px) 90vw, 45vw" alt={i ? 'Panel de HoroFincas con avisos y tareas de ejemplo' : 'Diseño de las tarjetas de Glow Up Studio'} />
+            <Image src={i ? '/img/programa.jpg' : '/img/tarjetas.jpg'} {...(i ? { width: 1556, height: 518 } : { width: 1500, height: 595 })} sizes="(max-width:760px) 90vw, 45vw" alt={i ? 'Panel de HoroFincas con avisos y tareas de ejemplo' : 'Diseño de las tarjetas de Glow Up Studio'} />
             <h3>{x.t}</h3><Parrafos p={x.p} /><b>{x.cta}</b>
           </Link>
         ))}

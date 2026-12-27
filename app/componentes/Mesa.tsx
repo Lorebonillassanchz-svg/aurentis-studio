@@ -7,7 +7,7 @@ export default function Mesa() {
   return (
     <>
       <div className="mesa"><div className="corte"><Image src="/img/programa.jpg" width={1400} height={466} priority sizes="95vw" alt="Panel de HoroFincas con avisos y tareas de ejemplo" /></div>
-        {notas.map(([left, top, background, r, t]) => <div className="pap" key={t} style={{ left, top, background }} data-r={r}>{t}</div>)}
+        {notas.map(([left, top, background, r, t], i) => <div className="pap" key={t} style={{ '--x': left, '--y': top, '--i': i, background } as React.CSSProperties} data-r={r}>{t}</div>)}
       </div>
       <p className="nota" style={{ marginTop: 18, color: '#fff' }}>Proyecto HoroFincas. Las notas y los datos de la pantalla son de ejemplo.</p>
     </>

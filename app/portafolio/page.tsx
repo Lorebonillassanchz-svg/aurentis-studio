@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { metadatos, T } from '@/lib/web'
+import { fotoGlow, metadatos, T } from '@/lib/web'
 import { Banda, Parrafos, Sec } from '../componentes/Piezas'
 
 export const metadata = metadatos('/portafolio')
@@ -19,8 +19,8 @@ export default function Proyectos() {
           </div>
           {i === 0 ? (
             <>
-              <div className="tira t1" data-x="-1">{[['logo-glow', 'Logo'], ['tarjetas', 'Tarjetas de visita'], ['letrero', 'Letrero redondo']].map(([f, a]) => <Image key={f} src={`/img/${f}.jpg`} width={1000} height={620} sizes="70vw" alt={`${a} de Glow Up Studio`} />)}</div>
-              <div className="tira" data-x="1">{[['monograma', 'Iniciales GU'], ['rotulo', 'Rótulo en la pared'], ['fachada', 'Fachada con el letrero']].map(([f, a]) => <Image key={f} src={`/img/${f}.jpg`} width={1000} height={620} sizes="70vw" alt={`${a} de Glow Up Studio`} />)}</div>
+              <div className="tira t1" data-x="-1">{([['logo-glow', 'Logo'], ['tarjetas', 'Tarjetas de visita'], ['letrero', 'Letrero redondo']] as const).map(([f, a]) => <Image key={f} {...fotoGlow(f)} sizes="70vw" alt={`${a} de Glow Up Studio`} />)}</div>
+              <div className="tira" data-x="1">{([['monograma', 'Iniciales GU'], ['rotulo', 'Rótulo en la pared'], ['fachada', 'Fachada con el letrero']] as const).map(([f, a]) => <Image key={f} {...fotoGlow(f)} sizes="70vw" alt={`${a} de Glow Up Studio`} />)}</div>
               <p className="ancho nota" style={{ marginTop: 18 }}>Las tarjetas, el letrero, el rótulo y la fachada son simulaciones del diseño.</p>
             </>
           ) : (
