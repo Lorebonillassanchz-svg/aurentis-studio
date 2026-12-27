@@ -20,8 +20,9 @@ export default function Formulario({ opciones, boton, ok }: { opciones: string[]
   }, [opciones])
 
   // Al desaparecer el formulario la página se acorta: sin esto la confirmación queda fuera de la pantalla.
+  // Centrado, además, el botón flotante de WhatsApp no tapa el aviso.
   useEffect(() => {
-    if (estado === 'enviado' || estado === 'fallo') aviso.current?.scrollIntoView({ block: estado === 'enviado' ? 'center' : 'nearest' })
+    if (estado === 'enviado' || estado === 'fallo') aviso.current?.scrollIntoView({ block: 'center' })
   }, [estado])
 
   async function enviar(e: React.FormEvent<HTMLFormElement>) {
