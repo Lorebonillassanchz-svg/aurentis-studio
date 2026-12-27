@@ -49,9 +49,11 @@ export async function POST(peticion: Request) {
       signal: AbortSignal.timeout(10000),
     })
     if (!r.ok) {
-      // Solo el código del error (por ejemplo, unauthorized): el mensaje podría llevar datos personales
-      const { code } = await r.json().catch(() => ({}))
-      console.error('Brevo ha respondido', r.status, code ?? '')
+      // Se anota el código y la causa probable, nunca la clave ni el mensaje, que podría llevar datos personales
+      const { code = '', message = '' } = (await r.json().catch(() => null)) ?? {}
+      const tipo = clave.startsWith('xkeysib-') ? 'de API' : clave.startsWith('xsmtpsib-') ? 'SMTP, no sirve aquí' : 'con formato desconocido'
+      const causa = r.status !== 401 ? '' : /\bip\b/i.test(message) ? 'IP bloqueada en Brevo' : `clave ${tipo}`
+      console.error('Brevo ha respondido', r.status, code, causa)
       return Response.json({ error: 'envio' }, { status: 502 })
     }
   } catch (e) {
