@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { after } from 'next/server'
-import { ASUNTO, HTML, TEXTO } from '@/lib/respuesta'
+import { RESPUESTA } from '@/lib/respuesta'
 import { CORREO, T } from '@/lib/web'
 
 // Dirección del dominio autenticado en Brevo. Solo envía: las respuestas van al correo de quien escribe (replyTo).
@@ -35,9 +35,7 @@ async function responder(email: string, clave: string) {
         to: [{ email }],
         // El dominio no tiene buzón: si el cliente contesta, le llega a Lorena
         replyTo: { email: CORREO, name: 'Aurentis Studio' },
-        subject: ASUNTO,
-        htmlContent: HTML,
-        textContent: TEXTO,
+        ...RESPUESTA,
         headers: { idempotencyKey: `${id.slice(0, 8)}-${id.slice(8, 12)}-4${id.slice(13, 16)}-8${id.slice(17, 20)}-${id.slice(20, 32)}` },
       }),
       signal: AbortSignal.timeout(10000),
