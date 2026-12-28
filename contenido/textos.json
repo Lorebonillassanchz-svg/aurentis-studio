@@ -591,73 +591,34 @@
   "cta": "Quiero una página web"
  },
  "/servicios/digitalizacion-negocios": {
-  "titulo": "Digitalización de pequeños negocios y autónomos | Aurentis Studio",
-  "desc": "Digitaliza y organiza tu pequeño negocio con catálogos, herramientas digitales y soluciones adaptadas a tus procesos y necesidades.",
-  "h1": "Tu negocio puede funcionar mejor sin depender de tantos procesos manuales.",
-  "intro": [
-   "Información repartida entre mensajes, documentos que cuesta encontrar, tareas que se repiten y datos que se actualizan manualmente.",
-   "Muchos pequeños negocios trabajan así porque han ido resolviendo sus necesidades sobre la marcha.",
-   "La digitalización consiste en revisar cómo trabajas y encontrar herramientas que permitan organizar mejor determinadas tareas e información.",
-   "En Aurentis Studio puedo ayudarte a identificar necesidades y desarrollar soluciones digitales adaptadas al alcance de tu negocio."
-  ],
-  "secs": [
-   {
-    "h": "¿Qué podemos mejorar?",
-    "p": [],
-    "b": [
-     {
-      "t": "Información comercial.",
-      "p": [
-       "Organización de productos, servicios, precios y documentos para que puedas consultarlos y compartirlos fácilmente."
-      ]
-     },
-     {
-      "t": "Presencia digital.",
-      "p": [
-       "Centralización de la información de tu negocio mediante una web, catálogo y canales de contacto."
-      ]
-     },
-     {
-      "t": "Organización de tareas.",
-      "p": [
-       "Identificación de procesos que podrían organizarse mejor mediante herramientas digitales."
-      ]
-     },
-     {
-      "t": "Recursos digitales.",
-      "p": [
-       "Creación o configuración de recursos adaptados a las necesidades concretas del proyecto."
-      ]
-     }
-    ]
-   },
-   {
-    "h": "No se trata de digitalizar por digitalizar.",
-    "p": [
-     "Antes de recomendar una herramienta, necesitamos saber qué problema quieres resolver.",
-     "Puede que necesites una web, un catálogo digital o una forma más organizada de gestionar determinada información.",
-     "La solución debe responder a una necesidad real y tener sentido para el tamaño y funcionamiento de tu negocio."
-    ]
-   },
-   {
-    "h": "¿Cómo empezamos?",
-    "p": [
-     "Analizamos cómo trabajas actualmente, identificamos qué necesitas mejorar y definimos qué solución puede encajar.",
-     "Después recibirás una propuesta con el trabajo, las herramientas necesarias y el presupuesto.", "Estoy en Córdoba y trabajo también con negocios de Granada. Si el tuyo está más lejos, lo vemos online."
-    ]
-   },
-   {
-    "h": "¿Cuánto cuesta digitalizar un negocio?",
-    "p": [
-     "Depende de los procesos que quieras mejorar, las herramientas necesarias y el alcance del desarrollo.",
-     "Cada proyecto se estudia individualmente."
+    "titulo": "Automatización y digitalización para empresas | Aurentis Studio",
+    "desc": "Digitaliza tu negocio y automatiza tareas administrativas, atención al cliente, ventas y gestión interna. Descubre cómo simplificar tu trabajo con Aurentis Studio.",
+    "etiqueta": "Automatización de procesos para empresas y pequeños negocios",
+    "h1": "Menos tareas manuales. Más tiempo para hacer crecer tu negocio.",
+    "intro": [
+      "Conecto herramientas y automatizo tareas para que tu negocio funcione de forma más sencilla. Desde gestionar consultas y facturas hasta organizar clientes, pedidos y procesos internos."
     ],
-    "cta": "Cuéntame qué necesitas digitalizar"
-   }
-  ],
-  "faq": [],
-  "cta": "Quiero digitalizar mi negocio"
- },
+    "cta": "Cuéntame qué necesita tu negocio",
+    "cta2": "Descubre qué puedes automatizar",
+    "secs": [
+      {
+        "h": "¿Cuánto cuesta digitalizar un negocio?",
+        "p": [
+          "Depende de los procesos que quieras mejorar, las herramientas necesarias y el alcance del desarrollo.",
+          "Cada proyecto se estudia individualmente.",
+          "Estoy en Córdoba y trabajo también con negocios de Granada. Si el tuyo está más lejos, lo vemos online."
+        ]
+      },
+      {
+        "h": "¿Y si tu negocio pudiera funcionar de una forma más sencilla?",
+        "p": [
+          "No necesitas saber qué tecnología utilizar ni tener claro qué proceso automatizar. Cuéntame cómo funciona tu negocio y qué tareas te gustaría simplificar. Analizaré tu situación y estudiaré qué solución puede encajar mejor."
+        ],
+        "cta": "Cuéntame qué necesita tu negocio"
+      }
+    ],
+    "faq": []
+  },
  "/proceso": {
   "titulo": "Cómo trabajamos en Aurentis Studio | Proceso y contratación",
   "desc": "Conoce cómo trabajo en Aurentis Studio: análisis de necesidades, propuesta, presupuesto, desarrollo y entrega de proyectos digitales.",

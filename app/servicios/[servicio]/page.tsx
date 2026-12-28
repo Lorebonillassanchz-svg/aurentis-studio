@@ -5,7 +5,6 @@ import { notFound } from 'next/navigation'
 import { esquemaServicio } from '@/lib/esquema'
 import { fotoGlow, metadatos, SERVICIOS, T } from '@/lib/web'
 import Esquema from '../../componentes/Esquema'
-import Mesa from '../../componentes/Mesa'
 import { Banda, DosColumnas, Dudas, Filas, Parrafos, Sec, Titulo } from '../../componentes/Piezas'
 import QuitaCosas from '../../componentes/QuitaCosas'
 import TamanoLogo from '../../componentes/TamanoLogo'
@@ -14,7 +13,8 @@ import { PantallaBuena, PantallaCatalogo, PantallaRedes, Telefono } from '../../
 type Props = { params: Promise<{ servicio: string }> }
 
 export const dynamicParams = false
-export const generateStaticParams = () => SERVICIOS.map((s) => ({ servicio: s.slug }))
+// Digitalización tiene su propia página en la carpeta de al lado
+export const generateStaticParams = () => SERVICIOS.filter((s) => s.slug !== 'digitalizacion-negocios').map((s) => ({ servicio: s.slug }))
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return metadatos(`/servicios/${(await params).servicio}`)
 }
@@ -39,17 +39,12 @@ export default async function Servicio({ params }: Props) {
 
   return (
     <>
-      {servicio === 'digitalizacion-negocios' ? (
-        <Sec fondo={s.fondo} tinta={s.tinta} className="sec hf"><div className="ancho" style={{ paddingTop: 50 }}><div className="dosc" style={{ color: '#fff' }}><h1 className="m" style={{ color: '#fff' }}>{p.h1}</h1><div><Parrafos p={p.intro} /><div className="botones">{boton}</div></div></div><Mesa /></div></Sec>
-      ) : (
-        <section className="por" data-ink={s.tinta} data-bg={s.fondo} style={{ background: s.fondo, color: s.tinta }}><div><h1 className="m">{p.h1}</h1><Parrafos p={p.intro} clase="p" />{boton}</div><div className="fig">{figuras[servicio]}</div></section>
-      )}
+      <section className="por" data-ink={s.tinta} data-bg={s.fondo} style={{ background: s.fondo, color: s.tinta }}><div><h1 className="m">{p.h1}</h1><Parrafos p={p.intro} clase="p" />{boton}</div><div className="fig">{figuras[servicio]}</div></section>
 
       {antes.map((x) => {
         if (x.b) return <Sec key={x.h}><div className="ancho"><Titulo>{x.h}</Titulo><Filas bloques={x.b} numeros={!x.b[0].p.length} /></div></Sec>
         if (x.h.startsWith('No es lo mismo')) return <DosColumnas key={x.h} s={x} fondo="#FFC83D"><TamanoLogo /></DosColumnas>
         if (x.h.startsWith('Una web bonita')) return <DosColumnas key={x.h} s={x} fondo="#A51D3F" tinta="#fff"><QuitaCosas /></DosColumnas>
-        if (x.h.startsWith('No se trata')) return <DosColumnas key={x.h} s={x} fondo="#FFC83D" />
         if (x.h.startsWith('Un catálogo adaptado')) return <DosColumnas key={x.h} s={x} fondo="#330508" tinta="#fff" />
         if (x.h === '¿Cómo trabajaremos?') return <DosColumnas key={x.h} s={x} fondo="#FFC83D" />
         return <DosColumnas key={x.h} s={x} listaPrimero={x.h === '¿Qué incluye el diseño web?'} />
