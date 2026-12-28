@@ -62,7 +62,7 @@ export function activar() {
   gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' })
   gtag('consent', 'update', { analytics_storage: 'granted' })
   gtag('js', new Date())
-  gtag('config', GA, { allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: ANO })
+  gtag('config', GA, { allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: ANO, debug_mode: true })
   const s = document.createElement('script')
   s.async = true
   s.src = `https://www.googletagmanager.com/gtag/js?id=${GA}`
