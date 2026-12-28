@@ -22,13 +22,17 @@ export const SERVICIOS = [
   { slug: 'digitalizacion-negocios', nombre: 'Digitalización de negocios', opcion: 4, fondo: '#1D4E89', tinta: '#fff' },
 ] as const
 
+/** Imagen que enseñan LinkedIn, WhatsApp o Facebook al compartir cualquier página. */
+const COMPARTIR = { url: '/compartir.png', width: 1200, height: 630, alt: 'Aurentis Studio. Tu negocio merece algo más que estar en Internet.' }
+
 export function metadatos(ruta: string) {
   const { titulo, desc } = T[ruta]
   return {
     title: titulo,
     description: desc,
     alternates: { canonical: ruta },
-    openGraph: { title: titulo, description: desc, url: ruta, siteName: 'Aurentis Studio', locale: 'es_ES', type: 'website' as const },
+    openGraph: { title: titulo, description: desc, url: ruta, siteName: 'Aurentis Studio', locale: 'es_ES', type: 'website' as const, images: [COMPARTIR] },
+    twitter: { card: 'summary_large_image' as const },
   }
 }
 

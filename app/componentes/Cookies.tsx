@@ -31,7 +31,7 @@ export default function Cookies() {
   if (!visible) return null
   return (
     <section className="ck" aria-label="Aviso de cookies">
-      <p>Uso cookies de Google Analytics para saber qué páginas se visitan y mejorar la web. Solo se activan si las aceptas. <Link href="/cookies">Más información</Link></p>
+      <p>Uso cookies de Google Analytics para saber qué páginas se visitan y mejorar la web. Solo se activan si las aceptas. <Link href="/cookies">Política de cookies</Link></p>
       <div><button type="button" onClick={() => elegir('no')}>Solo necesarias</button><button type="button" onClick={() => elegir('si')}>Aceptar</button></div>
     </section>
   )

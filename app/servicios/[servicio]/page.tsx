@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { esquemaServicio } from '@/lib/esquema'
 import { fotoGlow, metadatos, SERVICIOS, T } from '@/lib/web'
+import Esquema from '../../componentes/Esquema'
 import Mesa from '../../componentes/Mesa'
 import { Banda, DosColumnas, Dudas, Filas, Parrafos, Sec, Titulo } from '../../componentes/Piezas'
 import QuitaCosas from '../../componentes/QuitaCosas'
@@ -62,6 +64,7 @@ export default async function Servicio({ params }: Props) {
       <Banda s={precio} href={contacto} fondo={servicio === 'catalogos-digitales' ? '#1F4D3A' : s.fondo} tinta="#fff" />
       {p.faq.length > 0 && <Dudas faq={p.faq} />}
       <Sec><nav className="ancho" aria-label="Otros servicios" style={{ paddingTop: 0 }}><div className="vias" style={{ margin: 0 }}>{otros.map((o) => <Link key={o.slug} href={`/servicios/${o.slug}`}>{o.nombre}</Link>)}<Link href="/portafolio">Proyectos</Link><Link href="/proceso">Proceso</Link></div></nav></Sec>
+      <Esquema datos={esquemaServicio(s.slug, s.nombre)} />
     </>
   )
 }

@@ -1,5 +1,7 @@
 import Image from 'next/image'
+import { ESQUEMA_LORENA } from '@/lib/esquema'
 import { metadatos, T } from '@/lib/web'
+import Esquema from '../componentes/Esquema'
 import { Banda, DosColumnas, Filas, Parrafos, Sec, Titulo } from '../componentes/Piezas'
 
 export const metadata = metadatos('/sobre-mi')
@@ -16,6 +18,7 @@ export default function SobreMi() {
       <DosColumnas s={porque} />
       <Sec><div className="ancho"><Titulo>{entiendo.h}</Titulo><Filas bloques={entiendo.b!} /></div></Sec>
       <Banda s={donde} href="/contacto" />
+      <Esquema datos={ESQUEMA_LORENA} />
     </>
   )
 }

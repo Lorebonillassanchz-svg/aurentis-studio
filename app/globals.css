@@ -228,3 +228,4 @@ em.lrosa{background:#E2476B!important;display:grid;place-items:center}em.lrosa s
 .ckb{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;text-decoration:underline;cursor:pointer}
 .legal ul{margin:12px 0;padding-left:1.2em}
 @media(max-width:760px){.ck{left:12px;bottom:12px;padding:16px}.ck button{font-size:15px;padding:0 4px}.ckb{min-height:44px}body:has(.ck) .wsp{display:none}}
+.nada{display:grid;align-content:center}.nada .ancho{width:100%}.nada p{max-width:34em;margin-top:26px;font-size:clamp(19px,1.6vw,24px)}

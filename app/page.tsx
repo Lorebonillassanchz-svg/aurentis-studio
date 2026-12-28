@@ -1,6 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { ESQUEMA_INICIO } from '@/lib/esquema'
 import { metadatos, SERVICIOS, T, WHATSAPP } from '@/lib/web'
+import Esquema from './componentes/Esquema'
 import { Banda, Filas, Flecha, Parrafos, Sec, Titulo } from './componentes/Piezas'
 import { PantallaBuena, PantallaBusqueda, PantallaCatalogo, PantallaDescuidada, PantallaSinDatos } from './componentes/Telefono'
 
@@ -70,6 +72,7 @@ export default function Inicio() {
       </section>
 
       <Banda s={{ ...final, cta: undefined }} href="/contacto"><a className="boton" href={WHATSAPP}>{final.cta}</a><Link className="boton linea" href="/contacto">{final.cta2}</Link></Banda>
+      <Esquema datos={ESQUEMA_INICIO} />
     </>
   )
 }
