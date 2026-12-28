@@ -1,3 +1,6 @@
+import { createHash } from 'node:crypto'
+import { after } from 'next/server'
+import { ASUNTO, HTML, TEXTO } from '@/lib/respuesta'
 import { CORREO, T } from '@/lib/web'
 
 // Dirección del dominio autenticado en Brevo. Solo envía: las respuestas van al correo de quien escribe (replyTo).
@@ -5,6 +8,50 @@ const REMITENTE = 'hola@aurentistudio.com'
 
 const limpio = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
 const html = (t: string) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
+
+// Una sola dirección, sin separadores ni signos con los que añadir otro destinatario
+const EMAIL = /^[^\s@,;:<>()"\\[\]]+@[^\s@,;:<>()"\\[\]]+\.[^\s@,;:<>()"\\[\]]+$/
+
+const MEDIA_HORA = 30 * 60 * 1000
+const respondidos = new Map<string, number>()
+
+/**
+ * Respuesta automática a quien escribe: una por dirección cada media hora.
+ * Lo garantiza Brevo con idempotencyKey (dura 30 minutos); la memoria del servidor es un refuerzo.
+ * Si falla no afecta a la consulta, que ya ha llegado.
+ */
+async function responder(email: string, clave: string) {
+  const id = createHash('sha256').update(`respuesta:${email.toLowerCase()}`).digest('hex')
+  const ahora = Date.now()
+  for (const [k, t] of respondidos) if (ahora - t > MEDIA_HORA) respondidos.delete(k)
+  if (respondidos.has(id)) return
+  respondidos.set(id, ahora)
+  try {
+    const r = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'api-key': clave },
+      body: JSON.stringify({
+        sender: { name: 'Aurentis Studio', email: REMITENTE },
+        to: [{ email }],
+        // El dominio no tiene buzón: si el cliente contesta, le llega a Lorena
+        replyTo: { email: CORREO, name: 'Aurentis Studio' },
+        subject: ASUNTO,
+        htmlContent: HTML,
+        textContent: TEXTO,
+        headers: { idempotencyKey: `${id.slice(0, 8)}-${id.slice(8, 12)}-4${id.slice(13, 16)}-8${id.slice(17, 20)}-${id.slice(20, 32)}` },
+      }),
+      signal: AbortSignal.timeout(10000),
+    })
+    if (r.ok) return
+    const { code = '' } = (await r.json().catch(() => null)) ?? {}
+    if (code === 'duplicate_parameter') return console.info('Respuesta automática ya enviada, no se repite')
+    respondidos.delete(id)
+    console.error('Brevo no ha aceptado la respuesta automática', r.status, code)
+  } catch (e) {
+    // Sin respuesta de Brevo no se sabe si ha salido: no se borra el registro, para no repetirla
+    console.error('Respuesta automática sin confirmar', e instanceof Error ? e.name : '')
+  }
+}
 
 /**
  * Recibe el formulario y avisa a Lorena por correo a través de Brevo.
@@ -25,7 +72,7 @@ export async function POST(peticion: Request) {
   const negocio = limpio(d.negocio, 150)
   const mensaje = limpio(d.mensaje, 3000)
   const servicio = limpio(d.servicio, 100)
-  const valido = nombre && mensaje && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && T['/contacto'].opciones!.includes(servicio) && d.privacidad === 'si'
+  const valido = nombre && mensaje && EMAIL.test(email) && T['/contacto'].opciones!.includes(servicio) && d.privacidad === 'si'
   if (!valido) return Response.json({ error: 'datos' }, { status: 400 })
 
   const clave = process.env.BREVO_API_KEY
@@ -60,5 +107,7 @@ export async function POST(peticion: Request) {
     console.error('No se ha podido contactar con Brevo', e instanceof Error ? e.name : '')
     return Response.json({ error: 'envio' }, { status: 502 })
   }
+  // Solo se llega aquí si Brevo ha aceptado la consulta. Se envía después de contestar para no hacer esperar.
+  after(() => responder(email, clave))
   return Response.json({ ok: true })
 }
