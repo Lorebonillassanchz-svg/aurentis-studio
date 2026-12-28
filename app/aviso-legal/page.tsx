@@ -1,15 +1,16 @@
 import type { Metadata } from 'next'
+import { COMPLETO, TITULAR } from '@/lib/titular'
 import { CORREO } from '@/lib/web'
 
-// Falta añadir apellidos, NIF y domicilio de la titular. Al completarlo, quitar "robots".
-export const metadata: Metadata = { title: 'Aviso legal | Aurentis Studio', robots: { index: false } }
+// Google no la indexa hasta que estén los datos de la titular en Vercel
+export const metadata: Metadata = { title: 'Aviso legal | Aurentis Studio', robots: { index: COMPLETO } }
 
 export default function AvisoLegal() {
   return (
     <article className="legal" data-ink="#1F4D3A" data-bg="#fff">
       <h1 className="m">Aviso legal</h1>
       <h2>Titular de la web</h2>
-      <p>Lorena Bonilla, Aurentis Studio. Córdoba, España. Correo electrónico: {CORREO}.</p>
+      <p>{TITULAR} Correo electrónico: {CORREO}.</p>
       <h2>Uso de la web</h2>
       <p>Esta web presenta los servicios de Aurentis Studio y permite pedir información. Quien la visita se compromete a usarla de forma lícita.</p>
       <h2>Contenidos</h2>

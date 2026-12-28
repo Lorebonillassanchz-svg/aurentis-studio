@@ -1,17 +1,18 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { GA } from '@/lib/medir'
+import { COMPLETO, TITULAR } from '@/lib/titular'
 import { CORREO } from '@/lib/web'
 
-// Falta añadir apellidos, NIF y plazo de conservación. Al completarlo, quitar "robots".
-export const metadata: Metadata = { title: 'Política de privacidad | Aurentis Studio', robots: { index: false } }
+// Google no la indexa hasta que estén los datos de la titular en Vercel
+export const metadata: Metadata = { title: 'Política de privacidad | Aurentis Studio', robots: { index: COMPLETO } }
 
 export default function Privacidad() {
   return (
     <article className="legal" data-ink="#1F4D3A" data-bg="#fff">
       <h1 className="m">Política de privacidad</h1>
       <h2>Quién trata tus datos</h2>
-      <p>Lorena Bonilla, Aurentis Studio. Córdoba, España. Puedes escribir a {CORREO}.</p>
+      <p>{TITULAR} Puedes escribir a {CORREO}.</p>
       <h2>Qué datos y para qué</h2>
       <p>El nombre, el correo, el nombre de tu negocio si lo pones y lo que cuentes en el formulario. Se usan para responder a tu consulta y preparar un presupuesto si lo pides.</p>
       <h2>Por qué se pueden usar</h2>
