@@ -1,14 +1,6 @@
-// Datos legales de la titular. Se escriben en Vercel (Settings > Environment Variables), nunca en el código.
-// Acaban publicados en el aviso legal y en la política de privacidad, que es donde la ley los pide.
-const dato = (v?: string) => v?.trim() ?? ''
-
-const NOMBRE = dato(process.env.TITULAR_NOMBRE)
-const NIF = dato(process.env.TITULAR_NIF)
-const DOMICILIO = dato(process.env.TITULAR_DOMICILIO)
-
-/** Solo se usan si están los tres: a medias se queda el texto anterior y las páginas siguen sin indexarse. */
-export const COMPLETO = !!(NOMBRE && NIF && DOMICILIO)
-
-export const TITULAR = COMPLETO
-  ? `${NOMBRE}, titular de Aurentis Studio. NIF: ${NIF}. Domicilio: ${DOMICILIO}.`
-  : 'Lorena Bonilla, Aurentis Studio. Córdoba, España.'
+// Datos legales de la titular. El domicilio sale solo en el aviso legal, que es donde lo pide la LSSI (art. 10).
+// Falta el NIF/NIE por decisión suya: si más adelante quiere mostrarlo, basta con crear TITULAR_NIF en Vercel.
+export const TITULAR = 'Lorena Bonilla Sánchez, titular de Aurentis Studio.'
+export const DOMICILIO = 'Calle El Algarrobo, 10, 14006 Córdoba, España.'
+const nif = process.env.TITULAR_NIF?.trim()
+export const NIF = nif ? `NIF: ${nif}.` : ''

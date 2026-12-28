@@ -1,18 +1,18 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { GA } from '@/lib/medir'
-import { COMPLETO, TITULAR } from '@/lib/titular'
+import { TITULAR } from '@/lib/titular'
 import { CORREO } from '@/lib/web'
 
-// Google no la indexa hasta que estén los datos de la titular en Vercel
-export const metadata: Metadata = { title: 'Política de privacidad | Aurentis Studio', robots: { index: COMPLETO } }
+// Sin indexar, como el resto de textos legales
+export const metadata: Metadata = { title: 'Política de privacidad | Aurentis Studio', robots: { index: false } }
 
 export default function Privacidad() {
   return (
     <article className="legal" data-ink="#1F4D3A" data-bg="#fff">
       <h1 className="m">Política de privacidad</h1>
       <h2>Quién trata tus datos</h2>
-      <p>{TITULAR} Puedes escribir a {CORREO}.</p>
+      <p>{TITULAR} Puedes escribir a {CORREO}. Mi domicilio está en el <Link href="/aviso-legal">aviso legal</Link>.</p>
       <h2>Qué datos y para qué</h2>
       <p>El nombre, el correo, el nombre de tu negocio si lo pones y lo que cuentes en el formulario. Se usan para responder a tu consulta y preparar un presupuesto si lo pides.</p>
       <h2>Por qué se pueden usar</h2>

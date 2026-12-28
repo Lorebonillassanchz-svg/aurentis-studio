@@ -1,16 +1,16 @@
 import type { Metadata } from 'next'
-import { COMPLETO, TITULAR } from '@/lib/titular'
+import { DOMICILIO, NIF, TITULAR } from '@/lib/titular'
 import { CORREO } from '@/lib/web'
 
-// Google no la indexa hasta que estén los datos de la titular en Vercel
-export const metadata: Metadata = { title: 'Aviso legal | Aurentis Studio', robots: { index: COMPLETO } }
+// Sin indexar a propósito: el domicilio de la titular no tiene que salir en las búsquedas de Google
+export const metadata: Metadata = { title: 'Aviso legal | Aurentis Studio', robots: { index: false } }
 
 export default function AvisoLegal() {
   return (
     <article className="legal" data-ink="#1F4D3A" data-bg="#fff">
       <h1 className="m">Aviso legal</h1>
       <h2>Titular de la web</h2>
-      <p>{TITULAR} Correo electrónico: {CORREO}.</p>
+      <p>{TITULAR} {NIF} Domicilio: {DOMICILIO} Correo electrónico: {CORREO}.</p>
       <h2>Uso de la web</h2>
       <p>Esta web presenta los servicios de Aurentis Studio y permite pedir información. Quien la visita se compromete a usarla de forma lícita.</p>
       <h2>Contenidos</h2>
