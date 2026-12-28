@@ -41,7 +41,6 @@ export default function Bandeja() {
           )
         })}
       </div>
-      <p className="nota">Ejemplo inventado. Toca un papel para guardarlo o volver a sacarlo.</p>
     </div>
   )
 }
