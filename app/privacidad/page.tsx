@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
+import { GA } from '@/lib/medir'
 import { CORREO } from '@/lib/web'
 
 // Falta añadir apellidos, NIF y plazo de conservación. Al completarlo, quitar "robots".
@@ -16,6 +18,7 @@ export default function Privacidad() {
       <p>Porque das tu consentimiento al enviar el formulario. Puedes retirarlo cuando quieras.</p>
       <h2>Quién más interviene</h2>
       <p>Brevo, que envía el correo con tu consulta, y Vercel, donde está alojada la web. Si escribes por WhatsApp se aplican también las condiciones de WhatsApp.</p>
+      {GA && <p>Si aceptas las cookies, Google Analytics recoge datos de uso de la web para saber qué páginas se visitan. No recibe lo que escribes en el formulario. Lo explico en la <Link href="/cookies">política de cookies</Link>.</p>}
       <h2>Cuánto tiempo se guardan</h2>
       <p>El necesario para atender tu consulta y, si contratas, el que marque la ley.</p>
       <h2>Tus derechos</h2>

@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
+import { medir } from '@/lib/medir'
 import { SERVICIOS, WHATSAPP } from '@/lib/web'
 
 type Estado = 'listo' | 'enviando' | 'enviado' | 'fallo'
@@ -37,6 +38,8 @@ export default function Formulario({ opciones, boton, ok }: { opciones: string[]
     try {
       const r = await fetch('/api/consulta', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) })
       setEstado(r.ok ? 'enviado' : 'fallo')
+      // Solo cuando Brevo ha aceptado la consulta. «servicio» es una de las opciones fijas, no un dato personal.
+      if (r.ok) medir('generate_lead', { servicio: datos.servicio })
     } catch {
       setEstado('fallo')
     } finally {

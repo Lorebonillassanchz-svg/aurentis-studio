@@ -1,5 +1,7 @@
 import Link from 'next/link'
+import { GA } from '@/lib/medir'
 import { CORREO, T } from '@/lib/web'
+import { ConfigurarCookies } from './Cookies'
 import Logo from './Logo'
 
 const enlaces = [['/', 'Inicio'], ['/servicios', 'Servicios'], ['/proceso', 'Proceso'], ['/portafolio', 'Proyectos'], ['/sobre-mi', 'Sobre mí'], ['/contacto', 'Contacto'], ['/aviso-legal', 'Aviso legal'], ['/privacidad', 'Política de privacidad']]
@@ -17,7 +19,7 @@ export default function Pie() {
         <Logo className="gran" id="gran" etiqueta="Aurentis Studio" />
         <div className="pie">
           <span>Córdoba, España.</span>
-          <span style={{ flexWrap: 'wrap', gap: '8px 24px' }}>{enlaces.map(([h, n]) => <Link key={h} href={h}>{n}</Link>)}</span>
+          <span style={{ flexWrap: 'wrap', gap: '8px 24px' }}>{enlaces.map(([h, n]) => <Link key={h} href={h}>{n}</Link>)}{GA && <><Link href="/cookies">Política de cookies</Link><ConfigurarCookies /></>}</span>
         </div>
       </div>
     </footer>

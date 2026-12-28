@@ -220,3 +220,11 @@ em.lrosa{background:#E2476B!important;display:grid;place-items:center}em.lrosa s
 .txt p{font-size:max(13px,4svh);margin-top:2.6svh;max-width:none}.txt p+p{margin-top:2svh}.txt p.etiq{font-size:12px;margin-bottom:2svh}.txt .botones{margin-top:3.4svh}.txt .botones .boton{font-size:15px;padding:9px 16px}
 .esc .glo{font-size:14px;padding:9px 13px;max-width:11.5em;text-wrap:balance}.esc .g1{left:-26%;top:30%}.esc .g2{right:-40%;top:58%}}
 @media(prefers-reduced-motion:reduce){.tira{width:auto;overflow-x:auto}.tira img{flex:none}}
+
+/* Aviso de cookies: los dos botones son iguales a propósito, rechazar tiene que ser tan fácil como aceptar */
+.ck{position:fixed;z-index:30;left:18px;bottom:18px;width:min(440px,calc(100vw - 24px));background:#fff;color:var(--tinta);border:2px solid var(--verde);border-radius:14px;padding:20px;font-size:16px;line-height:1.45;box-shadow:0 18px 40px -16px rgba(0,0,0,.45)}
+.ck div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ck button{font:inherit;font-weight:700;color:#fff;background:var(--verde);border:0;border-radius:10px;padding:0 10px;min-height:46px;cursor:pointer}
+.ckb{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;text-decoration:underline;cursor:pointer}
+.legal ul{margin:12px 0;padding-left:1.2em}
+@media(max-width:760px){.ck{left:12px;bottom:12px;padding:16px}.ck button{font-size:15px;padding:0 4px}.ckb{min-height:44px}body:has(.ck) .wsp{display:none}}
