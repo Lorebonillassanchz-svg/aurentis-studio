@@ -13,7 +13,7 @@ export type Correo = {
 }
 
 // Fotografía de Lorena para la firma: dirección https pública, cuadrada, de 192 px o más. Con null la firma sale sin foto.
-const FOTO: string | null = null
+const FOTO: string | null = `${URL_WEB}/correo/lorena-bonilla.jpg`
 
 const WEB = `${URL_WEB}/`
 const FIRMA = {
@@ -47,7 +47,7 @@ ${tabla(`<tr><td align="center" style="padding:20px 10px">
 ${tabla(`<tr><td class="lado" bgcolor="#FFC83D" style="background:#FFC83D;padding:28px 36px 32px;border-radius:16px 16px 0 0">${tabla(`<tr>
 <td valign="top"><a href="${WEB}" style="text-decoration:none;color:#1F4D3A">${img('logo-verde', 160, 46, 'Aurentis Studio', `color:#1F4D3A;font:bold 17px/46px ${LETRA}`)}</a>
 <h1 class="titular" style="margin:34px 0 0;color:#1F4D3A;font:bold 34px/1.1 ${LETRA};letter-spacing:-.02em">${escapa(titular)}</h1></td>
-<td class="adorno" width="120" valign="bottom" align="right" style="width:120px">${img('simbolo', 120, 120, '')}</td></tr>`)}</td></tr>
+<td class="adorno" width="104" valign="bottom" align="right" style="width:104px">${img('simbolo', 104, 104, '')}</td></tr>`)}</td></tr>
 <tr><td class="lado" style="padding:34px 36px 20px;color:#14211A;font:17px/1.6 ${LETRA};border-left:1px solid #E6E2D6;border-right:1px solid #E6E2D6">
 ${parrafos.map(parrafo).join('\n')}
 </td></tr>
