@@ -15,6 +15,36 @@ const EMAIL = /^[^\s@,;:<>()"\\[\]]+@[^\s@,;:<>()"\\[\]]+\.[^\s@,;:<>()"\\[\]]+$
 const MEDIA_HORA = 30 * 60 * 1000
 const respondidos = new Map<string, number>()
 
+// Límite de envíos por conexión: cinco consultas cada diez minutos.
+// La memoria es de cada servidor de Vercel: frena la insistencia, pero no es un tope exacto.
+const DIEZ_MINUTOS = 10 * 60 * 1000
+const MAXIMO = 5
+const envios = new Map<string, number[]>()
+
+function demasiados(ip: string) {
+  const ahora = Date.now()
+  for (const [k, t] of envios) if (ahora - t[t.length - 1] > DIEZ_MINUTOS) envios.delete(k)
+  const recientes = (envios.get(ip) ?? []).filter((t) => ahora - t < DIEZ_MINUTOS)
+  if (recientes.length >= MAXIMO) return true
+  envios.set(ip, [...recientes, ahora])
+  return false
+}
+
+// Correos del día que se guardan para que las consultas lleguen siempre a Lorena (el plan gratuito da 300).
+const RESERVA = 150
+
+/** Con el plan gratuito, deja de responder cuando queda solo la reserva. Si Brevo no informa, se responde. */
+async function quedaCupo(clave: string) {
+  try {
+    const r = await fetch('https://api.brevo.com/v3/account', { headers: { 'api-key': clave }, signal: AbortSignal.timeout(5000) })
+    const { plan } = (await r.json()) as { plan?: { type: string; creditsType: string; credits: number }[] }
+    const gratis = plan?.find((p) => p.type === 'free' && p.creditsType === 'sendLimit')
+    return !gratis || gratis.credits > RESERVA
+  } catch {
+    return true
+  }
+}
+
 /**
  * Respuesta automática a quien escribe: una por dirección cada media hora.
  * Lo garantiza Brevo con idempotencyKey (dura 30 minutos); la memoria del servidor es un refuerzo.
@@ -26,6 +56,10 @@ async function responder(email: string, clave: string) {
   for (const [k, t] of respondidos) if (ahora - t > MEDIA_HORA) respondidos.delete(k)
   if (respondidos.has(id)) return
   respondidos.set(id, ahora)
+  if (!(await quedaCupo(clave))) {
+    respondidos.delete(id)
+    return console.error('Respuesta automática en pausa: quedan pocos correos hoy en Brevo')
+  }
   try {
     const r = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
@@ -77,6 +111,13 @@ export async function POST(peticion: Request) {
   if (!clave) {
     console.error('Falta BREVO_API_KEY: no se ha enviado la consulta')
     return Response.json({ error: 'envio' }, { status: 503 })
+  }
+
+  // Sin dirección no se limita: si no, todos los visitantes compartirían el mismo tope
+  const ip = peticion.headers.get('x-real-ip')
+  if (ip && demasiados(ip)) {
+    console.error('Demasiadas consultas seguidas desde la misma conexión')
+    return Response.json({ error: 'limite' }, { status: 429 })
   }
 
   const filas = [['Nombre', nombre], ['Correo', email], ['Negocio', negocio || 'No indicado'], ['Servicio', servicio], ['Mensaje', mensaje]]

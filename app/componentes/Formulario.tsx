@@ -11,6 +11,7 @@ export default function Formulario({ opciones, boton, ok }: { opciones: string[]
   const [mensaje, setMensaje] = useState('')
   const form = useRef<HTMLFormElement>(null)
   const aviso = useRef<HTMLParagraphElement>(null)
+  const ocupado = useRef(false)
 
   // Si llega desde la página de un servicio, ese servicio viene marcado.
   useEffect(() => {
@@ -27,6 +28,9 @@ export default function Formulario({ opciones, boton, ok }: { opciones: string[]
 
   async function enviar(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    // El botón tarda un instante en desactivarse: esto impide que salgan dos consultas en ese hueco.
+    if (ocupado.current) return
+    ocupado.current = true
     const datos = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>
     setMensaje(`Hola, Lorena. Soy ${datos.nombre}${datos.negocio ? `, de ${datos.negocio}` : ''}. ${datos.servicio} ${datos.mensaje}`)
     setEstado('enviando')
@@ -35,6 +39,8 @@ export default function Formulario({ opciones, boton, ok }: { opciones: string[]
       setEstado(r.ok ? 'enviado' : 'fallo')
     } catch {
       setEstado('fallo')
+    } finally {
+      ocupado.current = false
     }
   }
 
